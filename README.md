@@ -75,35 +75,10 @@ Traditional cybersecurity protects the *network*. AI security must also protect 
 * **The Inference Pipeline Pattern:**
     * Request -> [Input Guardrails (Security/PII Check)] -> [Model Inference] -> [Output Guardrails (Toxicity Check)] -> Response.
 
-## 4. Lab: Smart Review Analyzer (Deployment & Audit) (45 min)
+## 4. Review Session: Deployment & Audit (45 min)
 
 **Objective:** Take the sentiment model from the previous module, wrap it in a secure API, and add a fairness auditing step.
 
-**Part A: The API Wrapper (FastAPI)**
-1.  Create a `app.py` file.
-2.  Load your trained model *globally* (so it only loads once on startup, not on every request).
-3.  Define a `POST` endpoint `/analyze`:
-    ```python
-    @app.post("/analyze")
-    async def analyze_review(review: ReviewInput):
-        # 1. Input Guardrail: Check for obvious malicious patterns (basic regex)
-        if suspected_injection(review.text):
-             return {"error": "Invalid input detected"}
-        
-        # 2. Inference
-        sentiment = model.predict(review.text)
-        
-        # 3. Output Guardrail & Logging
-        log_prediction(review.text, sentiment) # Crucial for future auditing
-        
-        return {"sentiment": sentiment}
-    ```
-
-**Part B: The Fairness Audit (Simulated)**
-1.  Provide students with a "deployment logs" CSV containing (simulated) user demographics and model predictions.
-2.  **Task:** Calculate the *False Positive Rate* for two different demographic groups.
-3.  *Discovery:* Students should find the model is more likely to falsely flag reviews from one group as "negative" due to linguistic differences in training data.
-4.  **Fix discussion:** How would we retrain? (Oversampling the underrepresented group).
 
 ## 5. Wrap-Up and Reflection (10 min)
 
